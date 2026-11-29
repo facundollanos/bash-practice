@@ -1,0 +1,1 @@
+event.category: "authentication" and event.outcome: "failure" and process.name: "sshd"

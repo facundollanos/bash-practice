@@ -1,0 +1,12 @@
+HIPÓTESIS: intentos repetidos de adivinar una contraseña SSH.
+Referencia: ATT&CK T1110.001 (Password Guessing), táctica Credential Access.
+Telemetría: timestamp, servicio SSH, host destino, IP origen, usuario, éxito/fallo.
+Detección didáctica: >=5 fallos desde la misma IP hacia un mismo host en 15 minutos.
+No atribuir automáticamente T1110.001 a cualquier fallo: errores legítimos,
+NAT/proxies y automatizaciones mal configuradas pueden producir el mismo patrón.
+Investigar si hubo un acceso exitoso posterior, sin inferir compromiso por sí solo.
+Validar: cinco eventos del mismo origen deben activar; cuatro no; destinos
+separados no se deben mezclar. Requiere ventana temporal y campos normalizados.
+Nuestro contador Bash de auth.log no tiene ventana temporal: no implementa esta
+regla completa. No generar intentos reales de fuerza bruta para practicar.
+Referencia: https://attack.mitre.org/techniques/T1110/001/

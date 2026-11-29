@@ -1,0 +1,39 @@
+# Ejemplo para analizar; no se despliega automáticamente.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: practica-seguridad
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: practica-seguridad
+  template:
+    metadata:
+      labels:
+        app: practica-seguridad
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: python:3.12-slim
+          command: ["python", "-m", "http.server", "8000"]
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi

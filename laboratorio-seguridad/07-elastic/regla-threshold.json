@@ -1,0 +1,11 @@
+{
+  "nombre_didactico": "Fallos SSH repetidos",
+  "tipo_regla": "threshold",
+  "lenguaje": "kuery",
+  "filtro_archivo": "filtro.kql",
+  "agrupar_por": ["source.ip", "host.name"],
+  "cantidad_minima": 5,
+  "ventana_minutos": 15,
+  "ejecutar_cada_minutos": 5,
+  "nota": "Documento didáctico; no es un payload para importar a la API"
+}

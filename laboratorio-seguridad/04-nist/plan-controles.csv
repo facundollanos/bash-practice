@@ -1,0 +1,7 @@
+funcion,objetivo_del_laboratorio,evidencia,estado
+GOVERN,Asignar responsable de controles,Responsable y política documentados,Pendiente
+IDENTIFY,Inventariar aplicaciones y dependencias,SBOM de una imagen,Pendiente
+PROTECT,Evitar despliegue de configuraciones inseguras,Reporte Checkov revisado,Pendiente
+DETECT,Detectar fallos de autenticación repetidos,Regla SIEM validada con eventos de prueba,Pendiente
+RESPOND,Investigar alerta sin bloquear usuarios automáticamente,Procedimiento de triage y registro de decisiones,Pendiente
+RECOVER,Restaurar datos desde un backup,Prueba de restauración y resultado,Pendiente

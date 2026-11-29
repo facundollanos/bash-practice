@@ -1,0 +1,8 @@
+SELECT sourceip, destinationip, SUM(eventcount) AS intentos
+FROM events
+WHERE UTF8(payload) ILIKE '%sshd%'
+  AND UTF8(payload) ILIKE '%Failed password%'
+GROUP BY sourceip, destinationip
+HAVING SUM(eventcount) >= 5
+ORDER BY intentos DESC
+LAST 15 MINUTES
