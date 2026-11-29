@@ -398,3 +398,57 @@ Sintaxis bash -n en los seis scripts; JSON y ejecución paralela con archivos de
 prueba, permisos sobre archivos temporales y certificados locales reales con
 OpenSSL. Se probaron curl y Trivy con dobles locales: sin peticiones HTTP ni
 análisis Trivy real. No se instalaron herramientas ni se modificaron claves.
+
+## Tanda con variables descriptivas: 18 a 20
+
+### 18. Revisar cambios preparados en Git
+
+```bash
+bash 18-revisar-cambios-preparados.sh /ruta/repositorio
+```
+
+Requiere Git. git diff --cached --check señala marcadores de conflicto introducidos
+y errores de espacios en cambios preparados según configuración Git. También
+consulta entradas unmerged del índice. No cambia el repositorio ni detecta todas
+las vulnerabilidades. No revisa cambios sin preparar ni contenido sin cambios.
+Es control de higiene para complementar CI; puede bloquear por espacios finales.
+Conserva el código de git diff y señala conflictos del índice. El reporte puede
+contener líneas de código o secretos: no se imprime automáticamente ni se publica.
+
+### 19. Inspeccionar TAR antes de extraer
+
+```bash
+bash 19-inspeccionar-tar.sh respaldo.tar.gz
+```
+
+Requiere Python 3. Bash coordina y Python lee metadatos de TAR sin extraer ni
+ejecutar archivos. Política conservadora: revisar rutas absolutas, componentes
+.., barras inversas/dos puntos, enlaces, tipos especiales y SUID/SGID.
+Límite de 10000 entradas y 1 GiB de tamaño declarado. 0 sin coincidencias,
+1 hallazgos o límite, 2 fallo de lectura. No busca malware ni valida integridad,
+contenido, nombres duplicados o todas las particularidades de un extractor.
+No es un sandbox: recorrer un comprimido puede consumir CPU/memoria y estos
+límites no cubren todas las bombas de descompresión. No lo uses como autorización
+automática para extraer archivos desconocidos en producción. Mantener Python
+actualizado y usar aislamiento/límites externos para archivos no confiables.
+
+### 20. Generar SBOM con Trivy
+
+```bash
+bash 20-generar-sbom.sh mi-api:prueba
+```
+
+Requiere Trivy. SBOM es un inventario de componentes de software; guarda CycloneDX
+JSON. Puede descargar una imagen del registro; no la ejecuta. Para reproducibilidad
+preferí una referencia por digest. No se pide escaneo de vulnerabilidades ni se
+bloquea por CVE: un inventario exitoso no significa que la imagen sea segura.
+La cobertura depende de los paquetes detectables. Comparte solo reportes revisados:
+pueden revelar nombres y versiones internos. Conserva código de salida de Trivy.
+Referencia: https://trivy.dev/docs/latest/supply-chain/sbom/
+
+### Validación de esta tanda
+
+bash -n para seis scripts y pruebas locales de espera, comparación de carpetas,
+Git temporal y TAR con rutas/enlaces sospechosos. Inodos y Trivy se probaron con
+dobles de herramientas para cubrir umbrales, reportes y errores sin escaneos reales.
+No se instalaron herramientas ni se extrajeron los TAR inspeccionados.

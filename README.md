@@ -275,3 +275,39 @@ migraciones o escrituras incompatibles. Conserva el directorio actual del llamad
 no cambia al directorio de cada script. Una tarea fallida no evita las siguientes;
 al final devuelve 1 si hubo fallos. Este ejemplo no implementa cancelación de
 árboles de procesos, timeouts ni límites de recursos; no usar con tareas infinitas.
+
+## Tanda con variables descriptivas: 20 a 22
+
+### 20. Esperar un archivo de salida
+
+```bash
+bash 20-esperar-archivo.sh /tmp/exportacion.csv 30
+```
+
+Espera hasta que exista un archivo normal legible y no vacío. 0 disponible,
+1 tiempo agotado, 64 argumentos inválidos. Con 0 segundos hace una única consulta.
+No garantiza que terminó de escribirse; acordá con el productor una publicación
+atómica (renombrar desde temporal) o un archivo marcador de finalización.
+Puede seguir un enlace al comprobar -f. No modifica el archivo.
+
+### 21. Comparar carpetas
+
+```bash
+bash 21-comparar-directorios.sh ./original ./copia
+```
+
+Requiere GNU diff. Compara recursivamente nombres y contenido, incluidos archivos
+ocultos, sin copiar ni borrar. No sigue enlaces simbólicos. No compara permisos,
+propietarios, fechas, ACL ni xattrs. No es una foto atómica si cambian archivos.
+0 iguales según ese alcance, 1 diferencias, 2 error de comparación.
+
+### 22. Controlar inodos
+
+```bash
+bash 22-comprobar-inodos.sh / 80
+```
+
+Requiere GNU df y awk. Revisa inodos del sistema de archivos que contiene la ruta.
+Muchos archivos pequeños pueden agotar inodos aunque haya bytes libres. No borra
+archivos. 0 bajo umbral, 1 umbral alcanzado, 2 sin métrica utilizable, 64 argumentos
+inválidos. Los errores de herramientas también propagan códigos no cero.
