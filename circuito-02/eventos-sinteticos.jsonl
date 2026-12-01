@@ -1,0 +1,3 @@
+{"@timestamp": "2026-11-30T12:01:00Z", "event": {"id": "prueba-1", "category": ["authentication"], "outcome": "success"}, "user": {"name": "operador"}, "source": {"ip": "192.0.2.10"}, "host": {"name": "api-practica"}, "message": "login_success"}
+{"@timestamp": "2026-11-30T12:02:00Z", "event": {"id": "prueba-2", "category": ["authentication"], "outcome": "success"}, "user": {"name": "operador"}, "source": {"ip": "198.51.100.20"}, "host": {"name": "api-practica"}, "message": "login_success"}
+{"@timestamp": "2026-11-30T12:03:00Z", "event": {"id": "prueba-3", "category": ["authentication"], "outcome": "failure"}, "user": {"name": "operador"}, "source": {"ip": "198.51.100.20"}, "host": {"name": "api-practica"}, "message": "login_failure"}

@@ -1,0 +1,10 @@
+T1078 - Valid Accounts.
+Hipótesis: una cuenta administrativa legítima podría ser usada por alguien ajeno.
+Señal de práctica: login exitoso del usuario operador desde una IP distinta de la
+esperada 192.0.2.10. Las IPs son reservadas para documentación.
+Esto es una lista permitida estática, NO detección automática de anomalías ni
+prueba de credenciales robadas. VPN, movilidad o cambios de red generan avisos.
+Validar hora UTC, MFA, dispositivo, sesión y acciones posteriores antes de actuar.
+No bloquear cuentas automáticamente. ATT&CK clasifica la hipótesis de abuso;
+un login legítimo no demuestra la técnica.
+https://attack.mitre.org/techniques/T1078/

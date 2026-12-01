@@ -311,3 +311,40 @@ Requiere GNU df y awk. Revisa inodos del sistema de archivos que contiene la rut
 Muchos archivos pequeños pueden agotar inodos aunque haya bytes libres. No borra
 archivos. 0 bajo umbral, 1 umbral alcanzado, 2 sin métrica utilizable, 64 argumentos
 inválidos. Los errores de herramientas también propagan códigos no cero.
+
+## Tanda 23 a 25
+
+### 23. Verificar variables obligatorias
+
+```bash
+APP_ENV=practica API_URL=http://localhost:8000 \
+  bash 23-validar-variables-entorno.sh APP_ENV API_URL
+```
+
+Comprueba nombres válidos y valores definidos/no vacíos. No imprime valores ni usa
+eval. Un proceso Bash hijo recibe variables exportadas o asignadas delante del
+comando; una variable sin export de la terminal no estará disponible. No valida
+formatos, autenticidad ni seguridad del valor. 0 todas presentes; 1 faltantes;
+64 argumentos inválidos.
+
+### 24. Inventario de herramientas disponibles
+
+```bash
+bash 24-inventariar-herramientas.sh git curl docker python3
+```
+
+Informa tipo y ubicación resuelta desde PATH, sin ejecutar las herramientas.
+No comprueba versión, vulnerabilidades ni funcionamiento de Docker/AWS. Builtins
+pueden aparecer con su nombre en lugar de una ruta. El PATH y funciones exportadas
+forman parte del entorno de confianza. 1 si falta alguna; 64 nombres inválidos.
+
+### 25. Copia comprimida de un log
+
+```bash
+bash 25-guardar-copia-log.sh ./app.log /tmp/copias-log
+```
+
+Crea un gzip único con permisos privados y verifica su integridad gzip. No borra,
+trunca ni rota el log original; no coordina una instantánea con procesos que lo
+estén escribiendo. La copia puede contener secretos: no publicarla sin revisar.
+Si falla comprimir/verificar elimina la copia incompleta. Requiere gzip y mktemp.

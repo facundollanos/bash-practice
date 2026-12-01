@@ -1,0 +1,7 @@
+Riesgo: Broken Access Control.
+La API debe obtener identidad y rol de autenticación verificada, no confiar en
+campos admin=true enviados por el cliente. La función del ejemplo presupone
+esa identidad validada y aplica rol + pertenencia al objeto.
+Prueba de regresión: quitar temporalmente la comprobación del propietario en una
+copia debería hacer fallar test_admin_ajeno. No se modifica el original.
+Una función probada no demuestra seguridad de endpoints, sesiones o base de datos.

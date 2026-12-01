@@ -1,0 +1,7 @@
+funcion,tarea,evidencia,responsable,estado
+GOVERN,Definir quien puede eliminar proyectos,Politica rol y propiedad,Equipo,Pendiente
+IDENTIFY,Inventariar dependencias de la imagen,SBOM CycloneDX,Equipo,Pendiente
+PROTECT,Probar autorizacion y revisar despliegue,Tests y Checkov,Equipo,Pendiente
+DETECT,Revisar login administrativo desde origen no esperado,Eventos y consulta SIEM,Equipo,Pendiente
+RESPOND,Validar identidad origen y contexto,Ticket de investigacion,Equipo,Pendiente
+RECOVER,Ensayar restauracion del proyecto borrado,Prueba de restauracion,Equipo,Pendiente

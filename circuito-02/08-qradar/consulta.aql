@@ -1,0 +1,7 @@
+SELECT starttime, username, sourceip, destinationip, QIDNAME(qid) AS evento
+FROM events
+WHERE username = 'operador'
+  AND sourceip <> '192.0.2.10'
+  AND UTF8(payload) ILIKE '%login_success%'
+ORDER BY starttime DESC
+LAST 15 MINUTES

@@ -452,3 +452,43 @@ bash -n para seis scripts y pruebas locales de espera, comparación de carpetas,
 Git temporal y TAR con rutas/enlaces sospechosos. Inodos y Trivy se probaron con
 dobles de herramientas para cubrir umbrales, reportes y errores sin escaneos reales.
 No se instalaron herramientas ni se extrajeron los TAR inspeccionados.
+
+## Tanda 21 a 23
+
+### 21. Revisar workflows de Actions con Checkov
+
+```bash
+bash 21-checkov-actions.sh /ruta/repositorio/.github/workflows
+```
+
+Requiere Checkov con framework github_actions. Guarda JSON y stderr; propaga su
+código. No ejecuta workflows ni verifica repositorio remoto, secretos o branch
+protection. Revisar hallazgos y cantidad de recursos analizados: un reporte sin
+fallos puede significar que no reconoció archivos. Configuración/exclusiones del
+proyecto afectan cobertura. Referencia: https://www.checkov.io/
+
+### 22. Señalar enlaces simbólicos en artefactos
+
+```bash
+bash 22-revisar-enlaces-artefactos.sh /ruta/artefactos
+```
+
+Política conservadora para paquetes que no deberían incluir symlinks. Reporta
+todos, incluso enlaces válidos/legítimos; no sigue sus destinos ni los borra.
+No cruza sistemas de archivos. No detecta hardlinks, modificaciones concurrentes,
+malware ni rutas peligrosas dentro de archivos comprimidos. 1 si hay enlaces;
+errores de find se propagan, no se presentan como ausencia de hallazgos.
+
+### 23. Verificar exclusiones Git efectivas
+
+```bash
+bash 23-comprobar-exclusiones-git.sh /ruta/raiz/repositorio
+```
+
+Comprueba rutas de prueba .env, .env.local y .venv/archivo-de-prueba mediante las
+reglas efectivas (también exclusiones globales y .git/info/exclude); no demuestra
+que .gitignore portable proteja lo mismo en CI. Consulta si esas rutas exactas
+ya están en el índice. No recorre todos los archivos ni busca contenido secreto,
+credenciales antiguas o todos los archivos versionados de .venv. Complementar con
+Gitleaks y el ejemplo 10 de nombres sensibles. No modifica índice ni reglas.
+Usar la raíz del repositorio. 1 ante incidencias; revisar stderr por otros errores.

@@ -1,0 +1,36 @@
+# Solo análisis, no desplegar. Imagen local construida en 06-trivy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: circuito-autorizacion
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: circuito-autorizacion
+  template:
+    metadata:
+      labels:
+        app: circuito-autorizacion
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pruebas
+          image: circuito-02:local
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
