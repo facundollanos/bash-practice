@@ -1,0 +1,8 @@
+Práctica relacionada con integridad del software/datos y cadena de suministro.
+SHA256 detecta cambios SOLO si el hash esperado proviene de una fuente confiable.
+La firma del manifiesto permite comprobar que lo firmó el poseedor de una clave,
+siempre que confiemos previamente en la clave pública y esté protegida la privada.
+No demuestra que el software firmado sea benigno. La clave de la demo es efímera
+y generada localmente: no modela distribución segura de confianza ni identidad.
+No se ejecutan artefactos descargados. Verificar en un directorio aislado y evitar
+que otros procesos lo modifiquen entre validación y uso (TOCTOU).

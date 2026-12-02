@@ -1,0 +1,7 @@
+funcion,actividad,evidencia,estado
+GOVERN,Definir quien puede firmar releases,Politica de firmas y rotacion de claves,Pendiente
+IDENTIFY,Registrar componentes y responsables,SBOM y propietario de release,Pendiente
+PROTECT,Verificar firma y hashes antes de promover,Resultado verificaciones,Pendiente
+DETECT,Registrar fallos de integridad,Eventos y consulta SIEM,Pendiente
+RESPOND,Detener promocion e investigar cadena de entrega,Ticket y decision,Pendiente
+RECOVER,Volver a una release confiable previamente verificada,Prueba de rollback,Pendiente

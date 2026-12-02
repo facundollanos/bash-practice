@@ -1,0 +1,2 @@
+{"@timestamp": "2026-12-01T12:01:00Z", "event": {"id": "release-1", "action": "release_verification", "outcome": "success"}, "host": {"name": "runner-practica"}, "message": "release_verification_passed"}
+{"@timestamp": "2026-12-01T12:02:00Z", "event": {"id": "release-2", "action": "release_verification", "outcome": "failure"}, "host": {"name": "runner-practica"}, "message": "release_verification_failed"}

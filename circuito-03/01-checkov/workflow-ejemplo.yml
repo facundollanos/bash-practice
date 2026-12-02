@@ -1,0 +1,17 @@
+# Archivo de análisis. No está en .github/workflows: no se activa automáticamente.
+name: Verificar release de practica
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pruebas locales sin despliegue
+        working-directory: automatizaciones-bash/circuito-03
+        run: bash ejecutar-local.sh

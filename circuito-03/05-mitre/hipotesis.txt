@@ -1,0 +1,8 @@
+T1195.002 - Compromise Software Supply Chain.
+Hipótesis: un artefacto puede haberse alterado durante construcción o distribución.
+Una firma inválida o hash distinto es una señal: también ocurre por corrupción,
+clave equivocada o error de empaquetado. No atribuir automáticamente un ataque.
+Revisar procedencia, pipeline, clave, digest esperado y cambios aprobados.
+Un atacante con la clave privada o acceso al firmante puede producir firmas válidas.
+No ejecutar artefactos sospechosos. El laboratorio modifica archivos de texto inocuos.
+https://attack.mitre.org/techniques/T1195/002/

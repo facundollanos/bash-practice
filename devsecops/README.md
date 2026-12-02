@@ -492,3 +492,49 @@ ya están en el índice. No recorre todos los archivos ni busca contenido secret
 credenciales antiguas o todos los archivos versionados de .venv. Complementar con
 Gitleaks y el ejemplo 10 de nombres sensibles. No modifica índice ni reglas.
 Usar la raíz del repositorio. 1 ante incidencias; revisar stderr por otros errores.
+
+## Tanda 24 a 26
+
+### 24. Revisar configuración de un contenedor existente
+
+```bash
+bash 24-revisar-contenedor.sh nombre-contenedor
+```
+
+Docker y Python 3. Solo inspect, sin iniciar/detener/modificar el contenedor.
+Política de práctica: revisar privileged, raíz escribible, usuario root/no
+explícito, red host y montaje en rutas habituales del socket Docker. Coincidencia
+no demuestra vulnerabilidad: algunas cargas necesitan excepciones justificadas.
+No inspecciona todos los namespaces, capabilities, seccomp, ACL ni sockets en
+rutas alternativas. Un nombre de usuario no resuelto no garantiza UID no root.
+inspect.json puede incluir secretos en variables: privado, no compartir sin revisar.
+1 coincidencias; 2 JSON inválido; fallos de Docker propagan su código.
+Referencia: https://docs.docker.com/reference/cli/docker/inspect/
+
+### 25. Verificar firma separada
+
+```bash
+bash 25-verificar-firma-archivo.sh publica.pem firma.bin artefacto.zip
+```
+
+OpenSSL, firma SHA256 compatible con openssl dgst y clave pública RSA/ECDSA PEM.
+No acepta firma GPG ni archivo de certificado como sustituto automático de clave.
+No firma, ejecuta ni modifica el artefacto. La clave pública debe obtenerse y
+validarse por un canal confiable. Una firma válida demuestra correspondencia con
+esa clave, no que el artefacto sea benigno ni que el firmante esté autorizado.
+Errores de formato y firmas inválidas producen fallo: consultar reportes.
+La carpeta circuito-03 contiene una demo con claves efímeras, no credenciales reales.
+Referencia: https://docs.openssl.org/3.0/man1/openssl-dgst/
+
+### 26. Limitar tamaño de blobs en el índice de Git
+
+```bash
+bash 26-limitar-tamano-staged.sh /ruta/repositorio 5242880
+```
+
+Git: revisa TODOS los blobs del índice, incluso archivos sin cambios, contra el
+límite de bytes. No revisa tamaño de archivos del working tree ni contenido de
+submódulos. Aplica al tamaño del puntero en Git LFS, no al artefacto almacenado
+externamente. Puede contar varias etapas de un conflicto. No detecta secretos ni
+vulnerabilidades: control preventivo de repositorio para complementar CI.
+0 dentro del límite; 1 entradas demasiado grandes; otros fallos según herramienta.

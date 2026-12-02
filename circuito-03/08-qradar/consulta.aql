@@ -1,0 +1,5 @@
+SELECT starttime, sourceip, QIDNAME(qid) AS evento, UTF8(payload) AS detalle
+FROM events
+WHERE UTF8(payload) ILIKE '%release_verification_failed%'
+ORDER BY starttime DESC
+LAST 30 MINUTES

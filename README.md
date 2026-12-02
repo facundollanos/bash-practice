@@ -348,3 +348,43 @@ Crea un gzip único con permisos privados y verifica su integridad gzip. No borr
 trunca ni rota el log original; no coordina una instantánea con procesos que lo
 estén escribiendo. La copia puede contener secretos: no publicarla sin revisar.
 Si falla comprimir/verificar elimina la copia incompleta. Requiere gzip y mktemp.
+
+## Tanda 26 a 28
+
+### 26. Limitar duración de un comando
+
+```bash
+bash 26-ejecutar-con-tiempo-limite.sh 2 sleep 10
+```
+
+Requiere GNU timeout. Conserva los argumentos sin eval. Límite 1..3600 segundos:
+TERM al vencer y KILL cinco segundos después si persiste. 124 indica timeout
+normal; si llega KILL puede devolver 137. También propaga errores del comando,
+que pueden coincidir con esos códigos. No es un sandbox ni garantiza matar
+procesos que se desacoplen del grupo. No usar con escrituras que requieran cierre
+coordinado sin evaluar sus consecuencias.
+
+### 27. Validar estructura CSV
+
+```bash
+bash 27-validar-estructura-csv.sh ./reporte.csv
+```
+
+Python 3: UTF-8/UTF-8 BOM, separador coma, encabezados no vacíos ni duplicados y
+cantidad consistente de columnas por registro. Admite campos entre comillas y
+saltos de línea dentro de ellos. No valida tipos, semántica ni fórmulas peligrosas
+al abrir en hojas de cálculo. Una línea vacía se considera registro inconsistente.
+0 válido bajo esta política, 1 error de formato, 64 entrada inválida.
+
+### 28. Resumir archivos por extensión
+
+```bash
+bash 28-resumir-extensiones.sh ./proyecto > /tmp/extensiones.json
+```
+
+Python 3 recorre carpetas sin seguir enlaces simbólicos y suma cantidad/tamaño
+lógico en bytes por última extensión, en minúsculas. .tar.gz cuenta como .gz;
+archivos ocultos sin sufijo cuentan como sin extensión. Puede cruzar montajes;
+los hardlinks se cuentan por nombre. No equivale a du ni es una foto atómica.
+Guardar reporte fuera del directorio analizado para no incluir el propio archivo.
+Errores de acceso devuelven fallo sin imprimir un resumen parcial como completo.
