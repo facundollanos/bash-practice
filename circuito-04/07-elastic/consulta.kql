@@ -1,0 +1,1 @@
+event.action: "logging_schema_rejected" and event.outcome: "failure"

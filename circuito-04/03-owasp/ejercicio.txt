@@ -1,0 +1,7 @@
+Requisito: no registrar contraseñas, tokens ni peticiones completas.
+Usar campos Y valores permitidos; limitar tipos/tamaños. No basta reemplazar
+password=... con una regex: secretos pueden viajar en otra clave, codificados o
+anidados. Probar datos canario ficticios, nunca contraseñas reales.
+La función solo cubre su propia salida; revisar middleware, proxy, excepciones,
+trazas y logs de terceros. Si falla validación, no imprimir el objeto rechazado.
+Un evento rechazado NO significa que se filtraron credenciales.

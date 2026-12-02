@@ -538,3 +538,45 @@ submódulos. Aplica al tamaño del puntero en Git LFS, no al artefacto almacenad
 externamente. Puede contar varias etapas de un conflicto. No detecta secretos ni
 vulnerabilidades: control preventivo de repositorio para complementar CI.
 0 dentro del límite; 1 entradas demasiado grandes; otros fallos según herramienta.
+
+## Tanda 27 a 29
+
+### 27. Marcadores de clave privada en Git
+
+```bash
+bash 27-buscar-claves-en-indice.sh /ruta/repositorio
+```
+
+Git grep sobre TODO el índice: busca encabezados PEM/OpenSSH habituales y reporta
+solo rutas escapadas, no valores. No examina archivos binarios, secretos sin ese
+encabezado, historial ni archivos sin preparar. Una fixture puede coincidir sin
+ser una clave real. Complementa Gitleaks, no lo reemplaza. 1 ante coincidencias;
+0 sin ellas; error Git conservado. No revoca, borra ni modifica claves.
+
+### 28. Primer redirect desde HTTPS
+
+```bash
+bash 28-revisar-redireccion-https.sh https://tu-web.example/
+```
+
+curl hace GET sin seguir redirecciones y verifica TLS normalmente. Comprueba si
+el primer 301/302/303/307/308 conduce a HTTPS. No hace falta que sea mismo host;
+NO comprueba open redirects, confianza del destino ni saltos posteriores. Un 200
+no es un fallo de seguridad pero devuelve 2 (no se pudo aplicar esta prueba).
+1 destino no HTTPS, 0 primer salto HTTPS. Curl conserva errores de conexión.
+El reporte de redirect puede contener parámetros sensibles: mantenerlo privado.
+Usar solo URLs propias/autorizadas, sin credenciales en ellas. Requiere Python 3.
+
+### 29. Política de Pod JSON local
+
+```bash
+bash 29-revisar-pod-json.sh ./pod.json
+```
+
+Sin kubectl, clúster ni despliegue. Python lee kind Pod, no YAML/Deployment/List.
+Revisa contenedores normales, init y efímeros: runAsNonRoot heredado del Pod si
+corresponde, allowPrivilegeEscalation false explícito, privileged no true y
+readOnlyRootFilesystem true. No valida todos los tipos/schema Kubernetes ni
+conflictos de UID, Windows, capabilities, mounts, seccomp o comportamiento real.
+No sustituye admisión Pod Security ni Checkov. 1 coincidencias, 2 entrada inválida.
+Referencia: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/

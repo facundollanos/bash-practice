@@ -1,0 +1,7 @@
+funcion,control,evidencia,estado
+GOVERN,Definir datos autorizados en logs,Politica de campos y retencion,Pendiente
+IDENTIFY,Inventariar todos los productores de logs,Mapa de flujos,Pendiente
+PROTECT,No copiar peticiones completas,Pruebas con canarios ficticios,Pendiente
+DETECT,Identificar rechazos del esquema de logging,Consulta de eventos sintéticos,Pendiente
+RESPOND,Investigar exposicion si hubiera evidencia,Ticket y rotacion si aplica,Pendiente
+RECOVER,Verificar correccion sin volver a exponer datos,Prueba de regresion y acceso restringido,Pendiente

@@ -1,0 +1,2 @@
+{"@timestamp": "2026-12-02T12:01:00Z", "event": {"id": "log-1", "action": "logging_schema_accepted", "outcome": "success"}, "message": "logging_schema_accepted", "host": {"name": "api-practica"}}
+{"@timestamp": "2026-12-02T12:02:00Z", "event": {"id": "log-2", "action": "logging_schema_rejected", "outcome": "failure"}, "message": "logging_schema_rejected", "host": {"name": "api-practica"}}

@@ -388,3 +388,41 @@ archivos ocultos sin sufijo cuentan como sin extensión. Puede cruzar montajes;
 los hardlinks se cuentan por nombre. No equivale a du ni es una foto atómica.
 Guardar reporte fuera del directorio analizado para no incluir el propio archivo.
 Errores de acceso devuelven fallo sin imprimir un resumen parcial como completo.
+
+## Tanda 29 a 31
+
+### 29. Archivos grandes
+
+```bash
+bash 29-listar-archivos-grandes.sh ./proyecto 10485760 > /tmp/grandes.json
+```
+
+Python 3 recorre sin seguir enlaces y ordena por tamaño lógico descendente. No
+borra nada, puede cruzar montajes y cuenta hardlinks por nombre. Guardar resultados
+fuera del árbol analizado. No es una instantánea atómica; cambios concurrentes o
+permisos pueden producir fallo. No calcula bloques ocupados como du.
+
+### 30. Validar JSONL
+
+```bash
+bash 30-validar-jsonl.sh ./eventos.jsonl
+```
+
+Cada línea debe ser un JSON completo; líneas vacías se rechazan. UTF-8, sin BOM;
+archivo vacío válido con cero registros. Rechaza NaN/Infinity; no valida esquema,
+claves duplicadas ni exige que cada registro sea objeto. Un fallo muestra número
+de línea, no el contenido. Python 3. 1 registro inválido; 2 fallo de lectura;
+64 archivo inválido. Útil antes de procesar logs exportados.
+
+### 31. Reintentar un comando
+
+```bash
+bash 31-reintentar-comando.sh 3 2 curl --fail --max-time 5 http://localhost:8000/metrics
+```
+
+1..10 intentos, pausa de 0..60 segundos. Conserva argumentos sin eval, no imprime
+el comando (que podría incluir secretos). stdout/stderr del comando sí son
+visibles. Reintenta cualquier fallo, no distingue errores transitorios. Usar con
+operaciones idempotentes: no repetir cobros, creación de recursos o migraciones
+sin diseño específico. No limita duración del comando; combinar con timeout si
+corresponde. 0 al primer éxito; si todos fallan conserva el último código.

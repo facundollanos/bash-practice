@@ -1,0 +1,8 @@
+Referencia T1552.001: Credentials In Files.
+Si los logs contienen credenciales y alguien accede a ellos, podrían servir para
+obtenerlas. Los logs inseguros son una condición de exposición; por sí solos no
+prueban que un adversario haya buscado/obtenido credenciales.
+La alerta de este circuito solo indica entrada incompatible con un esquema de
+logging. No detecta lecturas de archivos ni implementa cobertura completa ATT&CK.
+No leer logs privados ni copiar secretos para generar ejemplos.
+https://attack.mitre.org/techniques/T1552/001/
