@@ -1,0 +1,4 @@
+No incluir tokens, usuarios, IPs o rutas crudas como labels. Los valores de route
+se normalizan a /work, /health, /fail u other. Esto evita cierta fuga y explosión
+de cardinalidad, pero no constituye cobertura completa OWASP ni revisa todos
+los logs del runtime. No pasar credenciales reales en las peticiones de práctica.

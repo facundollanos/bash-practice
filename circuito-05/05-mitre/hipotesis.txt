@@ -1,0 +1,5 @@
+T1499 - Endpoint Denial of Service es una posible hipótesis ante indisponibilidad.
+5xx o latencia alta NO prueban ataque: revisar despliegues, errores, dependencias,
+recursos y tráfico. Esta demo no ejecuta DoS ni implementa detección T1499 completa.
+/fail genera un 500 intencional sin agotamiento de recursos.
+https://attack.mitre.org/techniques/T1499/

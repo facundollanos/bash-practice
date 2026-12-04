@@ -1,0 +1,6 @@
+Desde la raíz del circuito:
+checkov -f Dockerfile --framework dockerfile
+checkov -f compose.yaml --framework yaml
+El framework yaml no garantiza políticas específicas de Compose en cada versión:
+revisar recursos realmente analizados, no asumir cobertura por salida 0.
+El análisis de Dockerfile es independiente de la instrumentación y los tests.

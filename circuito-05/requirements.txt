@@ -1,0 +1,2 @@
+# Rango de práctica, no lock reproducible. Fijar versiones revisadas en producción.
+prometheus-client>=0.23,<1

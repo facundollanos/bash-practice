@@ -580,3 +580,41 @@ readOnlyRootFilesystem true. No valida todos los tipos/schema Kubernetes ni
 conflictos de UID, Windows, capabilities, mounts, seccomp o comportamiento real.
 No sustituye admisión Pod Security ni Checkov. 1 coincidencias, 2 entrada inválida.
 Referencia: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+
+## Tanda 30 a 32: controles para observabilidad y componentes
+
+### 30. Validar exposición Prometheus guardada
+
+```bash
+curl --fail -o /tmp/metricas.prom http://localhost:8005/metrics
+bash 30-validar-metricas-prometheus.sh /tmp/metricas.prom
+```
+
+Requiere promtool. check metrics lee stdin, sin peticiones de red. Lint/formato no
+revela todos los datos sensibles ni valida semántica, permisos o cardinalidad real.
+Reportes privados pueden contener fragmentos de métricas; no se imprimen crudos.
+Conserva código de promtool. Complementa controles de seguridad, no escáner SAST.
+
+### 31. Validar archivo de reglas Prometheus
+
+```bash
+bash 31-validar-reglas-prometheus.sh ../circuito-05/observabilidad/alertas.yml
+```
+
+Requiere promtool. Valida sintaxis/reglas, no demuestra que la alerta funcione ni
+que haya métricas disponibles. Para comportamientos temporales agregar promtool
+test rules con fixtures de series. No recarga Prometheus ni crea notificaciones.
+Referencia: https://prometheus.io/docs/prometheus/latest/command-line/promtool/
+
+### 32. Inventariar licencias declaradas en SBOM
+
+```bash
+bash 32-revisar-licencias-sbom.sh /tmp/sbom.cyclonedx.json
+```
+
+Python 3. CycloneDX JSON con componentes; recorre componentes anidados y reporta
+licencias declaradas y cantidad sin declarar. 1 faltan licencias; 2 formato no
+compatible o sin componentes; 0 todas tienen alguna declaración. No valida SPDX,
+compatibilidad, obligaciones ni veracidad de la declaración: no es aprobación
+legal ni análisis de vulnerabilidades. No cubre services ni todas las propiedades
+posibles del estándar. Reporte contiene nombres/versiones internos: mantener privado.

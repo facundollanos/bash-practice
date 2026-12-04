@@ -1,0 +1,17 @@
+groups:
+  - name: practica-api
+    rules:
+      - alert: ApiSinRecoleccion
+        expr: up{job="api-practica"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Falló la recolección de métricas de la API"
+      - alert: ApiConErrores
+        expr: sum(rate(app_http_requests_total{job="api-practica",status=~"5.."}[1m])) > 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Se observaron respuestas 5xx en la ventana reciente"

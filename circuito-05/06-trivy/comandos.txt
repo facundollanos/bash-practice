@@ -1,0 +1,7 @@
+Desde la raíz, con entorno preparado:
+docker compose build api
+docker compose images api
+# Usar el nombre/ID real que muestre el comando anterior:
+trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 10 ID_IMAGEN_REAL
+trivy image --format cyclonedx --output /tmp/circuito05-sbom.json ID_IMAGEN_REAL
+No ejecutar literalmente ID_IMAGEN_REAL; sustituirlo. No se publica imagen.

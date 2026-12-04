@@ -1,0 +1,7 @@
+funcion,control,evidencia,estado
+GOVERN,Definir umbrales responsables y retencion,Politica de monitoreo,Pendiente
+IDENTIFY,Inventariar servicios y metricas,Targets y dashboard,Pendiente
+PROTECT,Evitar datos sensibles en labels,Tests de normalizacion,Pendiente
+DETECT,Detectar errores y fallos de scrape,Alertas Prometheus revisadas,Pendiente
+RESPOND,Investigar logs y cambios de version,Ticket con hipotesis,Pendiente
+RECOVER,Validar retorno a comportamiento esperado,Grafica y verificacion funcional,Pendiente

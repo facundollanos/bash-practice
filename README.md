@@ -426,3 +426,41 @@ visibles. Reintenta cualquier fallo, no distingue errores transitorios. Usar con
 operaciones idempotentes: no repetir cobros, creación de recursos o migraciones
 sin diseño específico. No limita duración del comando; combinar con timeout si
 corresponde. 0 al primer éxito; si todos fallan conserva el último código.
+
+## Tanda 32 a 34: observabilidad
+
+### 32. Revisar targets de Prometheus
+
+```bash
+bash 32-revisar-targets-prometheus.sh http://localhost:9095 api-practica
+```
+
+Consulta /api/v1/targets y exige al menos un target activo del job indicado.
+0 todos up; 1 alguno no up; 2 respuesta inválida o ningún target. Errores de curl
+se propagan. No imprime URLs de scrape ni lastError (pueden incluir datos privados).
+up indica salud del scrape, no garantía funcional de la aplicación. Curl y Python 3.
+
+### 33. Consultar PromQL desde terminal
+
+```bash
+bash 33-consultar-promql.sh http://localhost:9095 'sum(rate(app_http_requests_total[1m]))'
+```
+
+Consulta instantánea (no rango) con expresión codificada por curl. Imprime data
+con resultType/result. Un vector vacío es válido y no equivale a cero. Labels y
+valores pueden ser sensibles: revisar antes de guardar/compartir. No configura
+autenticación y no debe recibir credenciales en la URL. timeout de consulta 10s,
+operación curl 15s. 2 respuesta inválida; curl propaga errores HTTP/conectividad.
+Referencias: https://prometheus.io/docs/prometheus/latest/querying/api/
+
+### 34. Generar tráfico local acotado
+
+```bash
+bash 34-generar-trafico-local.sh 8005 10
+```
+
+Solo 127.0.0.1, sin proxy, 1..50 GETs secuenciales con pausa 0.2s. Usa /work y
+cada cinco peticiones /fail. Para circuito-05, /fail devuelve 500 intencional:
+0 significa comportamiento esperado (incluido el 500), no ausencia de errores.
+No es prueba de carga ni debe apuntar a otro servicio con esos paths sin revisar
+qué hacen. No incluye credenciales. 1 ante fallos de red/estado inesperado.

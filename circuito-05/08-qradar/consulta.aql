@@ -1,0 +1,6 @@
+SELECT starttime, QIDNAME(qid) AS evento, sourceip
+FROM events
+WHERE UTF8(payload) ILIKE '%http_response%'
+  AND UTF8(payload) ILIKE '%"status_code": 500%'
+ORDER BY starttime DESC
+LAST 30 MINUTES
