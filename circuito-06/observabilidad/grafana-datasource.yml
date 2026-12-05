@@ -1,0 +1,9 @@
+# Para Grafana nativo en el mismo host que Prometheus, no Docker.
+apiVersion: 1
+datasources:
+  - name: Prometheus Subidas
+    uid: prometheus-subidas
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9096
+    editable: true

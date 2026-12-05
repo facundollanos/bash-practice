@@ -1,0 +1,7 @@
+funcion,control,evidencia,estado
+GOVERN,Definir tipos y tamaños admitidos,Politica del endpoint,Pendiente
+IDENTIFY,Inventariar entrada almacenamiento y lectores,Mapa del flujo,Pendiente
+PROTECT,Validar y guardar sin nombre externo,Tests y permisos,Pendiente
+DETECT,Observar rechazos sin copiar contenido,Logs y métricas de rechazo,Pendiente
+RESPOND,Investigar patrones con contexto,Ticket sin adjuntar datos sensibles,Pendiente
+RECOVER,Restaurar servicio y revisar almacenamiento,Prueba de recuperación,Pendiente

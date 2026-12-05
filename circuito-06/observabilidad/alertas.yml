@@ -1,0 +1,10 @@
+groups:
+  - name: subidas-practica
+    rules:
+      - alert: SubidasRechazadasEnSimulacion
+        expr: sum(practica_uploads_total{result="failure"}) >= 3
+        for: 10s
+        labels:
+          severity: info
+        annotations:
+          summary: "La simulación contiene al menos tres rechazos acumulados"

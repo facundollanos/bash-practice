@@ -1,0 +1,5 @@
+T1505.003 Web Shell: una carga insegura podría contribuir a colocar un script
+en un servidor que lo ejecute, si existen otras condiciones. Un nombre rechazado
+no demuestra web shell ni compromiso. Correlacionar escrituras en webroot con
+procesos/hijos del servidor y tráfico. Aquí NO se genera ni ejecuta una web shell.
+https://attack.mitre.org/techniques/T1505/003/

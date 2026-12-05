@@ -1,0 +1,6 @@
+Validación por lista de nombres/extensiones permitidas + tamaño + JSON + esquema.
+No confiar en Content-Type enviado por el cliente. Nombres internos aleatorios,
+almacenamiento privado separado del webroot, permisos mínimos y autenticación
+antes del upload en una API real. Contenido aceptado NO equivale a contenido benigno.
+Esta práctica acepta solo JSON pequeños; no PDF/ZIP/imágenes ni código ejecutable.
+https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
