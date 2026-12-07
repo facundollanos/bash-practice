@@ -1,0 +1,5 @@
+SELECT starttime, QIDNAME(qid) AS evento, sourceip
+FROM events
+WHERE UTF8(payload) ILIKE '%search_validation_rejected%'
+ORDER BY starttime DESC
+LAST 30 MINUTES

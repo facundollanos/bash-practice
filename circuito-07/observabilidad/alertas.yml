@@ -1,0 +1,10 @@
+groups:
+  - name: busquedas-practica
+    rules:
+      - alert: RechazosEnSimulacionSQL
+        expr: sum(practica_search_cases{result="rejected"}) >= 2
+        for: 10s
+        labels:
+          severity: info
+        annotations:
+          summary: "La simulación contiene al menos dos rechazos de validación"

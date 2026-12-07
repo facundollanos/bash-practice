@@ -1,0 +1,6 @@
+Separar instrucciones SQL de valores con placeholders del driver. No concatenar
+la entrada ni usar escapes caseros. Para identificadores como ORDER BY usar mapeo
+fijo interno; ? no sustituye nombres de columnas. Parametrizar no implementa
+autorización: el filtro propietario usa una identidad ya autenticada por otra capa.
+No rechazar apóstrofes legítimos ni usar regex como defensa principal contra SQLi.
+https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html

@@ -1,0 +1,6 @@
+T1190 Exploit Public-Facing Application contextualiza explotación de una
+aplicación expuesta, que puede incluir SQLi. Esta demo NO expone aplicación pública
+ni prueba explotación. Cadenas SQL-like se procesan como datos y una búsqueda
+vacía NO se clasifica como ataque. Rechazos por tamaño/orden tampoco prueban SQLi.
+Correlacionar WAF/proxy, errores, cambios y actividad DB con autorización.
+https://attack.mitre.org/techniques/T1190/

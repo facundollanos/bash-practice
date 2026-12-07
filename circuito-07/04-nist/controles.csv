@@ -1,0 +1,7 @@
+funcion,actividad,evidencia,estado
+GOVERN,Definir acceso y consultas permitidas,Politica y responsables,Pendiente
+IDENTIFY,Inventariar bases y puntos de consulta,Mapa de datos,Pendiente
+PROTECT,Usar parametros y autorizacion por propietario,Tests y revision,Pendiente
+DETECT,Observar rechazos sin entradas crudas,Eventos y metricas,Pendiente
+RESPOND,Investigar sin atribuir ataque por un rechazo,Ticket con contexto,Pendiente
+RECOVER,Comprobar integridad y servicio tras correccion,Prueba funcional y restauracion si aplica,Pendiente

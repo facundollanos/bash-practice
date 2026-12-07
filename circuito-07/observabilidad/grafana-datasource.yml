@@ -1,0 +1,9 @@
+# Grafana y Prometheus nativos, en el mismo host; adaptar para contenedores.
+apiVersion: 1
+datasources:
+  - name: Prometheus Busquedas
+    uid: prometheus-busquedas
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9097
+    editable: true
