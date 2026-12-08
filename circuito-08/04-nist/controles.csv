@@ -1,0 +1,7 @@
+funcion,actividad,evidencia,estado
+GOVERN,Definir responsables RPO y RTO,Objetivos y procedimiento,Pendiente
+IDENTIFY,Inventariar datos y copias,Mapa y ubicaciones,Pendiente
+PROTECT,Separar acceso y proteger backups,Permisos y controles de almacenamiento,Pendiente
+DETECT,Registrar verificaciones fallidas,Eventos de validacion,Pendiente
+RESPOND,Evaluar origen del fallo sin asumir ataque,Ticket y conservacion de evidencia,Pendiente
+RECOVER,Restaurar y comprobar datos reales,Prueba funcional y comparacion,Pendiente

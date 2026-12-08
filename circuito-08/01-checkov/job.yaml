@@ -1,0 +1,38 @@
+# Analizar solamente: contiene un Job de tests, no un servidor de subidas.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: circuito08-pruebas
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pruebas
+          image: circuito-08:local
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: temporal
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+      volumes:
+        - name: temporal
+          emptyDir:
+            sizeLimit: 16Mi

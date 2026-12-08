@@ -1,0 +1,10 @@
+groups:
+  - name: recuperacion-practica
+    rules:
+      - alert: VerificacionFallidaEnSimulacion
+        expr: sum(practica_restore_cases{result="failure"}) >= 1
+        for: 10s
+        labels:
+          severity: info
+        annotations:
+          summary: "La simulación incluye un caso rechazado de restauración"

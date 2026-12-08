@@ -1,0 +1,5 @@
+Disponibilidad/integridad de datos: comprobar restauración real, no solo que
+exista un .sqlite. Restringir acceso y no servir backups por HTTP ni copiarlos a
+Git. Un hash guardado junto al backup no es firma ni raíz de confianza externa.
+El ejemplo no implementa cifrado, almacenamiento separado, retención o inmutabilidad.
+https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html

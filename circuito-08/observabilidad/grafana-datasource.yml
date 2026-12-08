@@ -1,0 +1,9 @@
+# Grafana y Prometheus nativos en el mismo host. Adaptar si usan Docker.
+apiVersion: 1
+datasources:
+  - name: Prometheus Recuperacion
+    uid: prometheus-recuperacion
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9098
+    editable: true

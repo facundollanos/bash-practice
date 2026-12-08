@@ -1,0 +1,5 @@
+T1490 Inhibit System Recovery: adversarios pueden impedir o eliminar mecanismos
+de recuperación. La demo NO borra backups reales ni desactiva servicios. Una copia
+alterada o hash fallido no prueba T1490: también puede ser error o corrupción.
+No se implementa detección de borrados administrativos, CloudTrail o EDR.
+https://attack.mitre.org/techniques/T1490/
