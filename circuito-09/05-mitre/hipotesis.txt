@@ -1,0 +1,5 @@
+T1098 Account Manipulation contextualiza cambios de cuentas/permisos para ampliar
+o preservar acceso. La demo NO cambia roles, usuarios, claves o grupos reales.
+Una denegación no prueba T1098. Para detectarlo harían falta eventos de cambios de
+cuentas/roles, identidad del actor y contexto aprobado. No están implementados aquí.
+https://attack.mitre.org/techniques/T1098/

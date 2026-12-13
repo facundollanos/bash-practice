@@ -1,0 +1,10 @@
+groups:
+  - name: permisos-practica
+    rules:
+      - alert: DenegacionesEnSimulacion
+        expr: sum(practica_authorization_cases{result="denied"}) >= 4
+        for: 10s
+        labels:
+          severity: info
+        annotations:
+          summary: "El conjunto de práctica contiene al menos cuatro denegaciones"

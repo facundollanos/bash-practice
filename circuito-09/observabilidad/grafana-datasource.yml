@@ -1,0 +1,9 @@
+# Grafana y Prometheus nativos en el mismo host; adaptar si están en contenedores.
+apiVersion: 1
+datasources:
+  - name: Prometheus Permisos
+    uid: prometheus-permisos
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9099
+    editable: true

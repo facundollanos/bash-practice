@@ -1,0 +1,6 @@
+Denegar por defecto, verificar en cada operación, comprobar pertenencia a una
+organización y propiedad cuando corresponda. No confiar en rol/propietario enviados
+por el cliente. La IdentidadVerificada es un contexto de confianza SIMULADO, no un
+token verificado ni una prueba de autenticación. En una API real construirla del
+lado servidor tras validar sesión/token y cargar permisos vigentes.
+https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

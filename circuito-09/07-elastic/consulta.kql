@@ -1,0 +1,1 @@
+event.action: "authorization_check" and event.outcome: "failure"

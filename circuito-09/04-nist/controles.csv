@@ -1,0 +1,7 @@
+funcion,actividad,evidencia,estado
+GOVERN,Definir politica de roles y acciones,Matriz de acceso aprobada,Pendiente
+IDENTIFY,Inventariar recursos y fronteras organizacionales,Mapa de permisos,Pendiente
+PROTECT,Denegar por defecto y verificar cada operacion,Tests de autorizacion,Pendiente
+DETECT,Observar denegaciones con contexto,Eventos y metricas,Pendiente
+RESPOND,Revisar cambios de roles sin bloqueo automatico,Ticket y decisiones,Pendiente
+RECOVER,Restituir permisos correctos y verificar acceso,Prueba funcional y auditoria,Pendiente
